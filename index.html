@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vault — Sıfır Bilgi Şifre Yöneticisi</title>
-  <meta name="description" content="AES-256 şifrelemeli, kişisel Google Drive senkronizasyonlu, sıfır bilgi mimarili güvenli şifre yöneticisi.">
+  <title>Vault — Sıfır Bilgi Şifre Yöneticisi (Mobil &amp; Masaüstü)</title>
+  <meta name="description" content="AES-256-CBC + HMAC-SHA256 şifrelemeli, Google Drive AppData senkronizasyonlu, sıfır bilgi mimarili mobil ve masaüstü şifre yöneticisi.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -32,6 +33,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
@@ -43,41 +48,41 @@
       flex-direction: column;
     }
 
-    /* Arka plan ışık efektleri */
     .ambient-glow {
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
       width: 1000px;
-      height: 500px;
-      background: radial-gradient(circle at 50% 20%, rgba(79, 140, 255, 0.15) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 70%);
+      height: 520px;
+      background: radial-gradient(circle at 50% 20%, rgba(79, 140, 255, 0.16) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
       position: relative;
       z-index: 1;
     }
 
-    /* Navbar */
+    /* Header & Navbar */
     header {
-      padding: 24px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--surface-border);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 13, 18, 0.85);
+      background: rgba(11, 13, 18, 0.88);
     }
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
     .logo-badge {
       display: flex;
@@ -85,16 +90,16 @@
       gap: 12px;
       text-decoration: none;
       color: var(--text);
+      flex-shrink: 0;
     }
     .logo-icon {
-      width: 48px;  /* Mevcut değeri (örneğin 32px ise) bu şekilde büyütebilirsiniz */
-      height: 48px;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0; /* Ekran küçüldüğünde logonun sıkışmasını önler */
+      flex-shrink: 0;
     }
-
     .logo-icon img {
       width: 100%;
       height: 100%;
@@ -102,7 +107,6 @@
       display: block;
     }
     .logo-text {
-      font-size: 1.75rem;
       font-weight: 800;
       font-size: 20px;
       letter-spacing: -0.5px;
@@ -110,9 +114,15 @@
     .logo-text span {
       color: var(--primary);
     }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
     }
     .nav-link {
@@ -121,29 +131,108 @@
       font-size: 14px;
       font-weight: 500;
       transition: color 0.2s;
+      white-space: nowrap;
     }
     .nav-link:hover {
       color: var(--text);
     }
-    .btn-nav {
+    .btn-nav-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 16px var(--primary-glow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn-nav-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 140, 255, 0.4);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mobile-toggle {
+      display: none;
       background: var(--surface-elevated);
       border: 1px solid var(--surface-border);
       color: var(--text);
-      padding: 8px 16px;
+      padding: 8px;
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
+      cursor: pointer;
     }
-    .btn-nav:hover {
-      background: #1f2737;
-      border-color: rgba(255, 255, 255, 0.15);
+
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(11, 13, 18, 0.98);
+        border-bottom: 1px solid var(--surface-border);
+        flex-direction: column;
+        padding: 18px 24px;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 560px) {
+      .btn-nav-download span {
+        display: none;
+      }
+      .lang-btn {
+        padding: 4px 6px;
+        font-size: 11px;
+      }
     }
 
     /* Hero Section */
     .hero {
-      padding: 90px 0 60px;
+      padding: 84px 0 56px;
       text-align: center;
     }
     .pill {
@@ -167,10 +256,10 @@
       box-shadow: 0 0 8px var(--accent);
     }
     h1 {
-      font-size: clamp(38px, 6vw, 64px);
+      font-size: clamp(36px, 6vw, 62px);
       font-weight: 800;
       letter-spacing: -1.5px;
-      line-height: 1.1;
+      line-height: 1.12;
       margin-bottom: 20px;
       color: #ffffff;
     }
@@ -185,18 +274,18 @@
       -webkit-text-fill-color: transparent;
     }
     .hero-desc {
-      font-size: clamp(16px, 2vw, 20px);
+      font-size: clamp(16px, 2vw, 19px);
       color: var(--text-muted);
-      max-width: 660px;
+      max-width: 700px;
       margin: 0 auto 36px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
-      margin-bottom: 60px;
+      gap: 14px;
+      margin-bottom: 56px;
     }
     .btn-primary {
       display: inline-flex;
@@ -204,10 +293,10 @@
       gap: 10px;
       background: linear-gradient(135deg, #3b82f6, #2563eb);
       color: #ffffff;
-      padding: 14px 28px;
+      padding: 14px 26px;
       border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15px;
       text-decoration: none;
       box-shadow: 0 10px 30px var(--primary-glow);
       transition: transform 0.2s, box-shadow 0.2s;
@@ -223,10 +312,10 @@
       background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--surface-border);
-      padding: 14px 28px;
+      padding: 14px 24px;
       border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15px;
       text-decoration: none;
       transition: all 0.2s;
     }
@@ -235,10 +324,10 @@
       border-color: rgba(255, 255, 255, 0.2);
     }
 
-    /* Live Interactive Interactive Vault Card */
+    /* Live Interactive Demo Card */
     .demo-wrapper {
-      max-width: 720px;
-      margin: 0 auto 100px;
+      max-width: 740px;
+      margin: 0 auto 80px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
       border: 1px solid var(--surface-border);
       border-radius: 20px;
@@ -253,6 +342,8 @@
       padding-bottom: 16px;
       border-bottom: 1px solid var(--surface-border);
       margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .status-badge {
       display: flex;
@@ -298,6 +389,7 @@
       padding: 8px 10px;
       border-radius: 6px;
       word-break: break-all;
+      text-align: left;
     }
     .generator-box {
       margin-top: 16px;
@@ -316,51 +408,78 @@
       font-size: 15px;
       color: #60a5fa;
       letter-spacing: 1px;
+      text-align: left;
+      word-break: break-all;
+    }
+    .gen-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .btn-gen {
       background: rgba(79, 140, 255, 0.15);
       color: var(--primary);
       border: 1px solid rgba(79, 140, 255, 0.3);
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
+      font-family: inherit;
     }
     .btn-gen:hover {
       background: var(--primary);
       color: #ffffff;
     }
+    .btn-copy-sim {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-copy-sim:hover {
+      background: var(--accent);
+      color: #0b0d12;
+    }
 
     /* Features Grid */
     .features {
-      padding: 60px 0 100px;
+      padding: 50px 0 70px;
     }
     .section-title {
       text-align: center;
-      margin-bottom: 50px;
+      margin-bottom: 48px;
     }
     .section-title h2 {
-      font-size: 32px;
+      font-size: clamp(26px, 4vw, 34px);
       font-weight: 800;
       letter-spacing: -0.5px;
       margin-bottom: 12px;
+      color: #ffffff;
     }
     .section-title p {
       color: var(--text-muted);
       font-size: 17px;
+      max-width: 680px;
+      margin: 0 auto;
     }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius);
-      padding: 32px;
+      padding: 28px;
       transition: transform 0.2s, border-color 0.2s;
     }
     .card:hover {
@@ -368,36 +487,91 @@
       border-color: rgba(79, 140, 255, 0.3);
     }
     .card-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       background: var(--surface-elevated);
       border: 1px solid var(--surface-border);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       color: var(--primary);
     }
     .card h3 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       margin-bottom: 10px;
       color: #ffffff;
     }
     .card p {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--text-muted);
       line-height: 1.6;
     }
 
-    /* Privacy Section Embedded */
+    /* Desktop Showcase Section */
+    .desktop-section {
+      background: linear-gradient(180deg, rgba(79, 140, 255, 0.08) 0%, rgba(18, 22, 32, 0.95) 100%);
+      border: 1px solid rgba(79, 140, 255, 0.25);
+      border-radius: 22px;
+      padding: 44px 36px;
+      margin: 20px 0 70px;
+    }
+    .desktop-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+    .desktop-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+    .desktop-header h2 {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .desktop-header p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+    .desktop-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .desktop-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .desktop-note {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+    }
+
+    /* Privacy Section */
     .privacy-section {
       background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: 20px;
       padding: 40px;
-      margin: 40px 0 80px;
+      margin: 20px 0 80px;
     }
     .privacy-section h2 {
       font-size: 26px;
@@ -418,6 +592,8 @@
     }
     @media (max-width: 768px) {
       .privacy-grid { grid-template-columns: 1fr; }
+      .desktop-section { padding: 32px 20px; }
+      .privacy-section { padding: 28px 20px; }
     }
     .privacy-item {
       background: var(--surface-elevated);
@@ -434,13 +610,13 @@
     .privacy-item p {
       font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--surface-border);
-      padding: 40px 0;
+      padding: 36px 0;
       margin-top: auto;
       text-align: center;
       color: var(--text-dim);
@@ -459,77 +635,103 @@
   <div class="ambient-glow"></div>
 
   <!-- Header -->
-<header>
-  <div class="container nav-inner">
-    <a href="#" class="logo-badge">
-      <div class="logo-icon">
-        <img src="assets/vault_emblem.png" alt="Vault Logo">
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo-badge">
+        <div class="logo-icon">
+          <img src="assets/vault_emblem.png" alt="Vault Logo">
+        </div>
+        <div class="logo-text">Vault<span>.</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link" data-i18n="navFeatures">Özellikler</a>
+        <a href="#desktop" class="nav-link" data-i18n="navDesktop">Masaüstü</a>
+        <a href="#privacy" class="nav-link" data-i18n="navPrivacy">Gizlilik</a>
+        <a href="mailto:nacionenkoprulu@gmail.com" class="nav-link" data-i18n="navContact">İletişim</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">CN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <a href="https://github.com/nacionenkoprulu/VaultDesktop/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-nav-download">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="navDownloadDesktop">Masaüstü'nü İndir</span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <div class="logo-text">Vault<span>.</span></div>
-    </a>
-    <nav class="nav-links">
-      <a href="#features" class="nav-link">Özellikler</a>
-      <a href="#privacy" class="nav-link">Gizlilik</a>
-      <a href="mailto:nacionenkoprulu@gmail.com" class="btn-nav">İletişim</a>
-    </nav>
-  </div>
-</header>
+    </div>
+  </header>
 
   <main class="container">
     <!-- Hero -->
     <section class="hero">
       <div class="pill">
         <span class="pill-dot"></span>
-        Sıfır-Bilgi (Zero-Knowledge) Şifre Yöneticisi
+        <span data-i18n="heroPill">Sıfır-Bilgi (Zero-Knowledge) • Mobil v1.0.6 &amp; Masaüstü v1.0.0</span>
       </div>
       <h1>
-        <span class="gradient">Şifreleriniz Yalnızca</span><br>
-        <span class="highlight">Sizin Gözleriniz İçin.</span>
+        <span class="gradient" data-i18n="heroTitle1">Şifreleriniz Yalnızca</span><br>
+        <span class="highlight" data-i18n="heroTitle2">Sizin Gözleriniz İçin.</span>
       </h1>
-      <p class="hero-desc">
-        Üçüncü taraf sunuculara elveda deyin. Şifrelerinizi askeri düzeyde AES-256 ile şifreleyin, kendi Google Drive'ınızda güvenle senkronize edin.
+      <p class="hero-desc" data-i18n="heroDesc">
+        Üçüncü taraf sunuculara elveda deyin. Şifrelerinizi cihazınızda AES-256-CBC + HMAC-SHA256 ile şifreleyin; telefonunuz ve Windows masaüstünüz arasında kendi Google Drive hesabınızla güvenle senkronize edin.
       </p>
       <div class="hero-actions">
-        <a href="#features" class="btn-primary">
+        <a href="https://github.com/nacionenkoprulu/VaultDesktop/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="heroDownloadBtn">Vault Masaüstü'nü İndir (Windows)</span>
+        </a>
+        <a href="#features" class="btn-secondary">
           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
-          Özellikleri İncele
+          <span data-i18n="heroFeaturesBtn">Özellikleri İncele</span>
         </a>
         <a href="#privacy" class="btn-secondary">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          Gizlilik İlkeleri
+          <span data-i18n="heroPrivacyBtn">Gizlilik İlkeleri</span>
         </a>
       </div>
 
       <!-- Live Mockup / Interactive Demo Card -->
       <div class="demo-wrapper">
         <div class="demo-header">
-          <div style="font-size: 13px; font-weight: 600; color: #ffffff;">🔒 Cihaz İçi Şifreleme Durumu</div>
-          <div class="status-badge">
-            <span>●</span> AES-256 ŞİFRELENDİ
-          </div>
+          <div style="font-size: 13px; font-weight: 600; color: #ffffff;" data-i18n="demoHeader">🔒 Cihaz İçi Şifreleme Durumu</div>
+          <div class="status-badge" data-i18n="demoBadge">● AES-256-CBC + HMAC</div>
         </div>
         <div class="demo-grid">
           <div class="vault-item">
             <div class="vault-title">
-              <span>Google Hesabı</span>
-              <span style="color: var(--accent); font-size: 12px;">Aktif</span>
+              <span data-i18n="demoItem1Title">Google Hesabı</span>
+              <span style="color: var(--accent); font-size: 12px;" data-i18n="demoStatusActive">Aktif</span>
             </div>
-            <div class="vault-cipher">U2FsdGVkX19v8A+3ZkQ1x8P90A==</div>
+            <div class="vault-cipher">v2:U2FsdGVkX19v8A+3ZkQ1x8P90A==</div>
           </div>
           <div class="vault-item">
             <div class="vault-title">
-              <span>Kripto Cüzdanı</span>
-              <span style="color: var(--accent); font-size: 12px;">Aktif</span>
+              <span data-i18n="demoItem2Title">Kripto Cüzdanı</span>
+              <span style="color: var(--accent); font-size: 12px;" data-i18n="demoStatusActive">Aktif</span>
             </div>
-            <div class="vault-cipher">U2FsdGVkX1+m4N9eK7x8B1lQ==</div>
+            <div class="vault-cipher">v2:U2FsdGVkX1+m4N9eK7x8B1lQ==</div>
           </div>
         </div>
         <div class="generator-box">
           <div>
-            <div style="font-size: 12px; color: var(--text-dim); text-align: left; margin-bottom: 4px;">Güvenli Şifre Üretici Simülatörü</div>
+            <div style="font-size: 12px; color: var(--text-dim); text-align: left; margin-bottom: 4px;" data-i18n="demoGenLabel">Güvenli Şifre Üretici Simülatörü</div>
             <div class="generated-pass" id="passDisplay">v8$kP#91mQ!zL@2w</div>
           </div>
-          <button class="btn-gen" onclick="generateNewPass()">Yeni Üret ⚡</button>
+          <div class="gen-actions">
+            <button type="button" class="btn-copy-sim" id="copySimBtn" onclick="copySimPass()" data-i18n="demoCopyBtn">Kopyala</button>
+            <button type="button" class="btn-gen" onclick="generateNewPass()" data-i18n="demoGenBtn">Yeni Üret ⚡</button>
+          </div>
         </div>
       </div>
     </section>
@@ -537,8 +739,8 @@
     <!-- Features -->
     <section class="features" id="features">
       <div class="section-title">
-        <h2>Güvenliğiniz İçin Tavizsiz Mimari</h2>
-        <p>Verileriniz hiçbir zaman geliştiriciye veya yabancı bir şirkete ait sunuculara uğramaz.</p>
+        <h2 data-i18n="featuresTitle">Güvenliğiniz İçin Tavizsiz Mimari</h2>
+        <p data-i18n="featuresSub">Mobil (Android/iOS) ve Windows Masaüstü uygulamaları aynı kriptografik temel üzerinde çalışır.</p>
       </div>
 
       <div class="grid-3">
@@ -546,49 +748,111 @@
           <div class="card-icon">
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
-          <h3>Sıfır Bilgi (Zero-Knowledge)</h3>
-          <p>Tüm verileriniz yalnızca sizin bildiğiniz Master Şifre ile cihazınızda şifrelenir. Biz dahil dünyadaki hiç kimse şifrelerinizi çözemez.</p>
+          <h3 data-i18n="f1Title">Sıfır Bilgi &amp; PBKDF2-SHA256</h3>
+          <p data-i18n="f1Desc">Tüm verileriniz 100.000 iterasyonlu PBKDF2-SHA256 türetmesi, AES-256-CBC ve HMAC-SHA256 doğrulamasıyla cihazınızdan çıkmadan şifrelenir. Ana Şifreniz hiçbir sunucuda saklanmaz.</p>
         </div>
 
         <div class="card">
           <div class="card-icon">
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
           </div>
-          <h3>Kişisel Google Drive Senkronu</h3>
-          <p>Kasanız yabancı bir veritabanında değil, kendi Google Drive hesabınızdaki gizli <em>App Data</em> alanında şifreli olarak yedeklenir.</p>
+          <h3 data-i18n="f2Title">Kişisel Google Drive Senkronu</h3>
+          <p data-i18n="f2Desc">Şifreli kasanız (vault.json) kendi Google Drive hesabınızdaki gizli App Data klasöründe yedeklenir. Dilerseniz Google hesabı bağlamadan yalnızca cihazda da kullanabilirsiniz.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 data-i18n="f3Title">Güvenlik Sağlık Denetimi</h3>
+          <p data-i18n="f3Desc">0–100 arası canlı kasa güvenlik puanı ile zayıf, tekrar eden veya güçlü şifrelerinizi anında analiz edin ve tek tıkla ilgili kaydı güncelleyin.</p>
         </div>
 
         <div class="card">
           <div class="card-icon">
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 004 11m0 0a8 8 0 00.99 7.132"/></svg>
           </div>
-          <h3>Biyometrik Kilit & Ekran Koruması</h3>
-          <p>Parmak İzi / Yüz Tanıma ile tek dokunuşla açın. Son uygulamalar ekranında şifreler karartılır ve ekran görüntüsü alımı engellenir.</p>
+          <h3 data-i18n="f4Title">Biyometri &amp; Otomatik Doldurma</h3>
+          <p data-i18n="f4Desc">Mobilde Parmak İzi / Yüz Tanıma ile açılış, Android Otomatik Doldurma (Autofill) desteği ve son uygulamalar ekranında otomatik ekran karartma koruması.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </div>
+          <h3 data-i18n="f5Title">Şifreli .vault Yedekleme</h3>
+          <p data-i18n="f5Desc">Kasanızı Ana Şifrenizle korunan taşınabilir .vault dosyası olarak dışa aktarın ve dilediğiniz zaman mobil veya masaüstü cihazınıza geri yükleyin.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <h3 data-i18n="f6Title">20+ Dil &amp; Akıllı Güvenlik</h3>
+          <p data-i18n="f6Desc">Mobilde 20+ dil (RTL dahil), Türkçe karakter uyumlu akıllı arama (ı → i), özelleştirilebilir otomatik kilit zamanlayıcısı ve 30 saniyede otomatik pano temizliği.</p>
         </div>
       </div>
     </section>
 
-    <!-- Embedded Privacy Policy Section (Google Play Console URL Uyumlu) -->
+    <!-- VaultDesktop Section -->
+    <section class="desktop-section" id="desktop">
+      <div class="desktop-header">
+        <span class="desktop-pill" data-i18n="desktopPill">WINDOWS MASAÜSTÜ UYGULAMASI • v1.0.0</span>
+        <h2 data-i18n="desktopTitle">Vault Masaüstü ile Büyük Ekranda Tam Kontrol</h2>
+        <p data-i18n="desktopDesc">Electron, React 19 ve TypeScript ile geliştirilen VaultDesktop; mobil uygulamanızla birebir aynı şifreleme ve Google Drive AppData senkronizasyonunu Windows masaüstünüze taşır.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="d1Title">3 Sütunlu Masaüstü Çalışma Alanı</h3>
+          <p data-i18n="d1Desc">Kenar çubuğu, etiket filtreleme, anlık arama ve zengin kayıt düzenleme paneli ile şifrelerinizi hızla yönetin.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="d2Title">Masaüstü Güvenlik Kalkanı</h3>
+          <p data-i18n="d2Desc">Ekran görüntüsü engelleme (Content Protection), otomatik kilit, kilitlemede anahtar önbelleği silme ve 30 sn pano temizliği.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="d3Title">Hızlı Klavye Kısayolları</h3>
+          <p data-i18n="d3Desc">Ctrl+K (Ara), Ctrl+N (Yeni Kayıt), Ctrl+L (Kasayı Kilitle) ve Ctrl+Shift+G (Şifre Üretici) ile kesintisiz akış.</p>
+        </div>
+      </div>
+
+      <div class="desktop-actions">
+        <div class="desktop-btn-row">
+          <a href="https://github.com/nacionenkoprulu/VaultDesktop/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="desktopDownloadSetup">Windows Kurulum İndir (.exe)</span>
+          </a>
+          <a href="https://github.com/nacionenkoprulu/VaultDesktop/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            <span data-i18n="desktopDownloadPortable">Taşınabilir Sürümü İndir (Portable)</span>
+          </a>
+        </div>
+        <div class="desktop-note" data-i18n="desktopReleaseNote">Windows 10/11 (x64) • v1.0.0 • GitHub Releases üzerinden sunulur</div>
+      </div>
+    </section>
+
+    <!-- Embedded Privacy Policy Section -->
     <section class="privacy-section" id="privacy">
-      <h2>Gizlilik İlkeleri ve Politikası</h2>
-      <span class="subtitle">Google Play Store & Kullanıcı Güvenlik Beyanı — Son Güncelleme: Kasım 2026</span>
+      <h2 data-i18n="privacyTitle">Gizlilik İlkeleri ve Politikası</h2>
+      <span class="subtitle" data-i18n="privacySub">Google Play Store &amp; Masaüstü Güvenlik Beyanı — Son Güncelleme: Aralık 2026</span>
 
       <div class="privacy-grid">
         <div class="privacy-item">
-          <h4>1. Verilerin Şifrelenmesi</h4>
-          <p>Kasanıza eklediğiniz tüm şifreler ve notlar AES-256 standardı ile cihazınızda şifrelenir. Şifreler cihazdan şifresiz asla çıkmaz.</p>
+          <h4 data-i18n="p1Title">1. Verilerin Şifrelenmesi</h4>
+          <p data-i18n="p1Desc">Kasanıza eklediğiniz tüm şifreler ve notlar AES-256-CBC + HMAC-SHA256 standardı ile cihazınızda şifrelenir. Şifreler cihazdan şifresiz asla çıkmaz.</p>
         </div>
         <div class="privacy-item">
-          <h4>2. Google Drive Senkronizasyonu</h4>
-          <p>Yedekler Google Drive'ın gizli App Data klasöründe şifreli tutulur. Google veya geliştirici bu verilere erişemez.</p>
+          <h4 data-i18n="p2Title">2. Google Drive Senkronizasyonu</h4>
+          <p data-i18n="p2Desc">Yedekler Google Drive'ın gizli App Data klasöründe şifreli tutulur. Google veya geliştirici bu verilere erişemez.</p>
         </div>
         <div class="privacy-item">
-          <h4>3. Sıfır Veri Toplama</h4>
-          <p>Vault hiçbir kişisel veri, kullanım analitiği, reklam veya hata takipçisi toplamaz. Sıfır izleme garantisi sunar.</p>
+          <h4 data-i18n="p3Title">3. Sıfır Veri Toplama</h4>
+          <p data-i18n="p3Desc">Vault hiçbir kişisel veri, kullanım analitiği, reklam veya hata takipçisi toplamaz. Sıfır izleme garantisi sunar.</p>
         </div>
         <div class="privacy-item">
-          <h4>4. İzinler ve İletişim</h4>
-          <p>Yalnızca internet (Drive sync) ve opsiyonel biyometri izni kullanılır. İletişim: <strong>nacionenkoprulu@gmail.com</strong></p>
+          <h4 data-i18n="p4Title">4. İzinler ve İletişim</h4>
+          <p data-i18n="p4Desc">Yalnızca internet (Drive sync), opsiyonel biyometri, ekran koruması ve Android Otomatik Doldurma izni kullanılır. İletişim: nacionenkoprulu@gmail.com</p>
         </div>
       </div>
     </section>
@@ -597,25 +861,51 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p>&copy; 2026 Vault — Naci Önenköprülü. Tüm hakları saklıdır.</p>
+      <p data-i18n="footerCopy">&copy; 2026 Vault — Naci Önenköprülü. Tüm hakları saklıdır.</p>
       <p style="margin-top: 8px;">
-        <a href="#privacy">Gizlilik Politikası</a> &bull;
-        <a href="mailto:nacionenkoprulu@gmail.com">Destek & Geri Bildirim</a>
+        <a href="privacy.html" data-i18n="footerPrivacy">Gizlilik Politikası</a> &bull;
+        <a href="#desktop" data-i18n="footerDesktop">Vault Masaüstü</a> &bull;
+        <a href="mailto:nacionenkoprulu@gmail.com" data-i18n="footerSupport">Destek &amp; Geri Bildirim</a>
       </p>
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script>
-    // Canlı Şifre Jeneratör Simülasyonu
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';
     function generateNewPass() {
       let pass = '';
+      const array = new Uint32Array(16);
+      window.crypto.getRandomValues(array);
       for (let i = 0; i < 16; i++) {
-        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        pass += chars.charAt(array[i] % chars.length);
       }
       document.getElementById('passDisplay').innerText = pass;
+    }
+
+    function copySimPass() {
+      const text = document.getElementById('passDisplay').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copySimBtn');
+        const lang = localStorage.getItem('vault_web_lang') || 'tr';
+        const dict = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[lang]) || {};
+        btn.textContent = dict.demoCopiedBtn || 'Kopyalandı ✓';
+        setTimeout(() => {
+          btn.textContent = dict.demoCopyBtn || 'Kopyala';
+        }, 1800);
+      });
+    }
+
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (mobileToggle && navLinks) {
+      mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
     }
   </script>
 </body>
 </html>
-
