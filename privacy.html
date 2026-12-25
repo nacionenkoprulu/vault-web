@@ -3,158 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gizlilik Politikası - Vault</title>
-  <style>
-    :root {
-      --bg-color: #111317;
-      --card-bg: #1a1d24;
-      --primary: #4e8cff;
-      --text: #e6e8eb;
-      --text-muted: #9ba1a6;
-      --border: #2d3139;
-    }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px;
-      display: flex;
-      justify-content: center;
-    }
-    .container {
-      max-width: 760px;
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-    @media (min-width: 600px) {
-      body { padding: 48px 24px; }
-      .container { padding: 48px 40px; }
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(78, 140, 255, 0.12);
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-    .date {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      display: block;
-    }
-    h2 {
-      font-size: 19px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-top: 28px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-    }
-    p {
-      margin-bottom: 14px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    ul {
-      margin-left: 20px;
-      margin-bottom: 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    li { margin-bottom: 6px; }
-    strong { color: var(--text); }
-    .footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    .footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-  </style>
+  <title>Gizlilik Politikası — Vault</title>
+  <meta name="description" content="Vault Sıfır Bilgi Şifre Yöneticisi gizlilik politikası, Google Drive AppData kullanımı, şifreleme mimarisi ve veri silme hakları.">
+  <meta name="theme-color" content="#111317">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <main class="container">
-    <span class="badge">Vault: Zero-Knowledge Password App - Güvenlik ve Gizlilik Politikası</span>
-    <h1>Gizlilik Politikası</h1>
-    <span class="date">Son Güncelleme: Kasım 2026</span>
+<body data-page="privacy">
+  <a href="#main" class="skip-link" data-i18n="skipToContent">İçeriğe geç</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div id="liveStatus" class="sr-only" aria-live="polite"></div>
 
-    <p>
-      <strong>Vault: Zero-Knowledge Password App</strong>, kullanıcıların güvenliğini ve gizliliğini en üst düzeyde tutmak amacıyla <strong>"Sıfır Bilgi" (Zero-Knowledge)</strong> mimarisiyle tasarlanmıştır. Bu gizlilik politikası, verilerinizin nasıl işlendiğini ve korunduğunu açıklar.
-    </p>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Vault Home">
+        <img src="assets/vault_emblem.png" alt="Vault" width="38" height="38">
+        <span class="brand-name">Vault<span>.</span></span>
+      </a>
 
-    <h2>1. Verilerin Şifrelenmesi (Zero-Knowledge)</h2>
-    <p>
-      Kasanıza eklediğiniz tüm şifreler, notlar ve hesap bilgileri cihazınızdan ayrılmadan önce endüstri standardı olan <strong>AES-256 bit</strong> şifreleme algoritması ile şifrelenir. Şifreleme işlemi yalnızca sizin belirlediğiniz ve bildiğiniz <strong>Master Şifre</strong> ile yapılır.
-    </p>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-i18n="navHome">Ana Sayfa</a>
+        <a href="index.html#features" class="nav-link" data-i18n="navFeatures">Özellikler</a>
+        <a href="index.html#desktop" class="nav-link" data-i18n="navDesktop">Masaüstü</a>
+        <a href="privacy.html" class="nav-link active" aria-current="page" data-i18n="navPrivacy">Gizlilik</a>
+        <a href="contact.html" class="nav-link" data-i18n="navContact">İletişim</a>
+      </nav>
 
-    <h2>2. Bulut Senkronizasyonu (Google Drive)</h2>
-    <p>
-      Vault, verilerinizi yedeklemek ve cihazlar arası senkronize etmek için kişisel <strong>Google Drive</strong> hesabınızı kullanır:
-    </p>
-    <ul>
-      <li>Verileriniz Google Drive'daki yalnızca uygulamaya özel gizli <em>"Uygulama Verileri" (App Data Folder)</em> klasöründe saklanır.</li>
-      <li>Veriler cihazınızdan çıkmadan önce şifrelendiği için, Google veya Vault geliştiricileri dâhil hiç kimse şifrelerinizi ve içeriklerinizi çözemez veya görüntüleyemez.</li>
-    </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">CN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
 
-    <h2>3. Veri Toplama ve Analitik</h2>
-    <p>
-      Vault uygulaması:
-    </p>
-    <ul>
-      <li>Hiçbir kişisel veri, kullanım istatistiği, kimlik bilgisi veya konum verisi <strong>toplamaz</strong>.</li>
-      <li>Uygulama içinde herhangi bir reklam ağı, izleme modülü (tracker) veya üçüncü taraf analitik aracı <strong>bulunmaz</strong>.</li>
-      <li>Tüm verileriniz yalnızca size ve bağladığınız kişisel Google Drive hesabınıza aittir.</li>
-    </ul>
+        <a href="https://github.com/nacionenkoprulu/vault-web/releases/download/v1.0.0/Vault.Setup.1.0.0.exe" download class="btn btn-primary btn-sm">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-download-label" data-i18n="navDownloadDesktop">Masaüstü</span>
+        </a>
 
-    <h2>4. Master Şifre Sorumluluğu</h2>
-    <p>
-      Sıfır bilgi mimarisinin doğası gereği, geliştiricinin şifrelerinizi kurtarma veya sıfırlama gibi bir arka kapısı (backdoor) yoktur. Master şifrenizi unutmanız durumunda, cihazınızdaki ve Google Drive'daki şifreli verilerinize erişim imkânsız hale gelir.
-    </p>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <h2>5. Uygulama İzinleri</h2>
-    <ul>
-      <li><strong>İnternet Erişimi:</strong> Yalnızca Google Drive ile şifreli yedeklerin senkronizasyonu için kullanılır.</li>
-      <li><strong>Biyometrik Kimlik Doğrulama:</strong> Cihazınızın yerel parmak izi veya yüz tanıma API'si ile çalışır; biyometrik verileriniz cihaz dışına asla aktarılmaz.</li>
-      <li><strong>Ekran Koruması (FLAG_SECURE):</strong> Uygulama arka plana geçtiğinde şifrelerinizin son uygulamalar ekranında görünmesini ve ekran görüntüsü alınmasını engellemek için kullanılır.</li>
-    </ul>
+  <main id="main" class="container">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+        <a href="index.html" data-i18n="navHome">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span data-i18n="navPrivacy">Gizlilik</span>
+      </nav>
 
-    <h2>6. İletişim</h2>
-    <p>
-      Gizlilik politikası veya uygulama ile ilgili her türlü soru ve geri bildiriminiz için bizimle iletişime geçebilirsiniz:
-      <br>
-      <strong>E-posta:</strong> <a href="mailto:nacionenkoprulu@gmail.com">nacionenkoprulu@gmail.com</a>
-    </p>
+      <div class="page-hero-row">
+        <div>
+          <span class="pill pill-green" data-i18n="privBadge">Güvenlik &amp; Gizlilik Beyanı</span>
+          <h1 data-i18n="privTitle">Gizlilik Politikası</h1>
+          <p data-i18n="privLead">Vault: Zero-Knowledge Password App, verilerinizi yalnızca cihazınızda şifreleyen ve üçüncü taraf sunucu barındırmayan bir şifre yöneticisidir. Bu belge hangi verilere nasıl erişildiğini açıkça tanımlar.</p>
+        </div>
 
-    <div class="footer">
-      &copy; 2026 Vault. Tüm hakları saklıdır.
+        <button type="button" id="printPrivacyBtn" class="btn btn-secondary btn-sm no-print">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="privPrintBtn">Yazdır / PDF</span>
+        </button>
+      </div>
+
+      <div class="page-meta-bar">
+        <span data-i18n="privUpdated">Son güncelleme: Aralık 2026</span>
+        <span data-i18n="privPackage">Paket: com.nacionenkoprulu.vaultapp</span>
+        <span data-i18n="privScope">Kapsam: Android &amp; Windows Masaüstü</span>
+      </div>
+    </section>
+
+    <!-- At-a-glance summary -->
+    <section class="summary-grid" aria-label="Privacy summary">
+      <div class="summary-card">
+        <div class="summary-value" data-i18n="privSum1Val">0</div>
+        <div class="summary-label" data-i18n="privSum1Label">Reklam, takipçi veya analitik SDK’sı</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-value" data-i18n="privSum2Val">AES-256</div>
+        <div class="summary-label" data-i18n="privSum2Label">Cihaz içi CBC + HMAC-SHA256</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-value" data-i18n="privSum3Val">drive.appdata</div>
+        <div class="summary-label" data-i18n="privSum3Label">Yalnızca gizli uygulama klasörü</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-value" data-i18n="privSum4Val">100%</div>
+        <div class="summary-label" data-i18n="privSum4Label">Kullanıcı kontrolünde şifreli veri</div>
+      </div>
+    </section>
+
+    <!-- Document Layout -->
+    <div class="doc-layout">
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title" data-i18n="tocTitle">İçindekiler</div>
+        <ol>
+          <li><a href="#s1" data-i18n="toc1">1. Sıfır Bilgi İlkesi</a></li>
+          <li><a href="#s2" data-i18n="toc2">2. Şifreleme Mimarisi</a></li>
+          <li><a href="#s3" data-i18n="toc3">3. Google Drive &amp; Sınırlı Kullanım</a></li>
+          <li><a href="#s4" data-i18n="toc4">4. Toplamadığımız Veriler</a></li>
+          <li><a href="#s5" data-i18n="toc5">5. Cihaz İzinleri</a></li>
+          <li><a href="#s6" data-i18n="toc6">6. Ana Şifre Sorumluluğu</a></li>
+          <li><a href="#s7" data-i18n="toc7">7. Veri Silme &amp; İzin İptali</a></li>
+          <li><a href="#s8" data-i18n="toc8">8. Çocukların Gizliliği ve Güncellemeler</a></li>
+          <li><a href="#s9" data-i18n="toc9">9. İletişim</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-content">
+        <section class="doc-section" id="s1">
+          <div class="doc-section-head">
+            <span class="section-num">01</span>
+            <h2 data-i18n="ps1Title">Sıfır Bilgi (Zero-Knowledge) İlkesi ve Kapsam</h2>
+          </div>
+          <p data-i18n="ps1p1">Bu gizlilik politikası, Google Play Store üzerinden sunulan Vault Android uygulaması (com.nacionenkoprulu.vaultapp) ve Windows için VaultDesktop uygulaması için geçerlidir.</p>
+          <p data-i18n="ps1p2">Vault, geliştiriciye ait hiçbir arka uç sunucusu (backend) veya veritabanı kullanmaz. Kasaya kaydettiğiniz tüm şifreler, kullanıcı adları, adresler ve notlar yalnızca sizin cihazınızda ve isteğe bağlı olarak kendi kişisel Google Drive hesabınızda tutulur.</p>
+        </section>
+
+        <section class="doc-section" id="s2">
+          <div class="doc-section-head">
+            <span class="section-num">02</span>
+            <h2 data-i18n="ps2Title">Şifreleme Mimarisi</h2>
+          </div>
+          <p data-i18n="ps2p1">Kasa içeriği cihazınızdan ayrılmadan önce aşağıdaki kriptografik standartlarla şifrelenir (v2 formatı):</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="ps2thParam">Bileşen</th>
+                  <th data-i18n="ps2thDetail">Standart / Davranış</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-i18n="ps2r1k">Anahtar Türetme</strong></td>
+                  <td data-i18n="ps2r1v">PBKDF2-HMAC-SHA256 (100.000 iterasyon, 32 bayt rastgele tuz)</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps2r2k">Şifreleme Algoritması</strong></td>
+                  <td data-i18n="ps2r2v">AES-256-CBC (her kaydetme işleminde yeni 16 bayt rastgele IV)</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps2r3k">Bütünlük Doğrulama</strong></td>
+                  <td data-i18n="ps2r3v">Encrypt-then-MAC (HMAC-SHA256) ile kurcalamaya karşı doğrulama</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps2r4k">Yerel Saklama</strong></td>
+                  <td data-i18n="ps2r4v">Android Keystore destekli şifreli depolama (SecureStore) ve kilitlenince bellek/anahtar önbelleği temizliği</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-section" id="s3">
+          <div class="doc-section-head">
+            <span class="section-num">03</span>
+            <h2 data-i18n="ps3Title">Google Drive ve Google API Sınırlı Kullanım Beyanı</h2>
+          </div>
+          <p data-i18n="ps3p1">Bulut senkronizasyonu tamamen isteğe bağlıdır. Google ile giriş yaptığınızda Vault yalnızca tek bir Google Drive kapsamı talep eder:</p>
+          <p><code>https://www.googleapis.com/auth/drive.appdata</code></p>
+          <p data-i18n="ps3p2">Bu izin sayesinde Vault, Google Drive’ınızdaki normal dosya listenizde görünmeyen, yalnızca uygulamaya özel gizli appDataFolder alanında şifreli vault.json dosyasını oluşturabilir, okuyabilir, güncelleyebilir ve silebilir.</p>
+          <ul>
+            <li data-i18n="ps3li1">Vault, diğer Google Drive dosyalarınıza, fotoğraflarınıza veya e-postalarınıza erişemez.</li>
+            <li data-i18n="ps3li2">Google hesabı e-posta/profil bilgileriniz yalnızca arayüzde hangi hesabın bağlı olduğunu göstermek için cihazda kullanılır; hiçbir harici sunucuya gönderilmez.</li>
+            <li data-i18n="ps3li3">Veriler Google sunucularına ulaşmadan ÖNCE cihazınızda şifrelendiği için Google veya geliştirici dahil hiç kimse kasanızın içeriğini okuyamaz.</li>
+          </ul>
+          <div class="callout callout-green">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span data-i18n="ps3Callout">Google API Services User Data Policy Uyumu: Vault’un Google API’lerinden aldığı bilgilerin kullanımı ve başka bir uygulamaya aktarılması, Sınırlı Kullanım (Limited Use) gereksinimleri dahil olmak üzere Google API Hizmetleri Kullanıcı Verileri Politikası’na uygundur.</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="s4">
+          <div class="doc-section-head">
+            <span class="section-num">04</span>
+            <h2 data-i18n="ps4Title">Toplamadığımız Veriler</h2>
+          </div>
+          <p data-i18n="ps4p1">Vault aşağıdaki verilerin hiçbirini toplamaz, satmaz veya üçüncü taraflarla paylaşmaz:</p>
+          <ul>
+            <li data-i18n="ps4li1">Kişisel kimlik bilgileri, rehber, konum veya cihaz tanımlayıcıları</li>
+            <li data-i18n="ps4li2">Analitik, kullanım telemetrisi veya davranış izleme verileri (Firebase Analytics vb. yoktur)</li>
+            <li data-i18n="ps4li3">Reklam kimliği (AdID) veya üçüncü taraf reklam SDK’ları</li>
+            <li data-i18n="ps4li4">Kasa içeriği, Ana Şifre veya hata günlüklerinde (crash log) düz metin kullanıcı verisi</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="s5">
+          <div class="doc-section-head">
+            <span class="section-num">05</span>
+            <h2 data-i18n="ps5Title">Cihaz İzinleri Tablosu</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="ps5thPerm">İzin / Özellik</th>
+                  <th data-i18n="ps5thWhy">Kullanım Amacı</th>
+                  <th data-i18n="ps5thLeave">Cihaz Dışına Çıkar mı?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-i18n="ps5r1a">İnternet Erişimi</strong></td>
+                  <td data-i18n="ps5r1b">Yalnızca isteğe bağlı Google Drive AppData senkronizasyonu için</td>
+                  <td data-i18n="ps5r1c">Sadece şifreli vault.json</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps5r2a">Biyometrik Doğrulama</strong></td>
+                  <td data-i18n="ps5r2b">Opsiyonel parmak izi / yüz tanıma ile kasa kilidini açma</td>
+                  <td data-i18n="ps5r2c">Hayır (cihaz içi API)</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps5r3a">Ekran Koruması (FLAG_SECURE)</strong></td>
+                  <td data-i18n="ps5r3b">Ekran görüntüsü almayı ve son uygulamalar önizlemesini engelleme</td>
+                  <td data-i18n="ps5r3c">Hayır</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps5r4a">Android Autofill (Opsiyonel)</strong></td>
+                  <td data-i18n="ps5r4b">Kullanıcı açarsa diğer uygulama ve tarayıcılarda otomatik doldurma</td>
+                  <td data-i18n="ps5r4c">Hayır (cihaz içi)</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="ps5r5a">Dosya Seçici / Paylaşım</strong></td>
+                  <td data-i18n="ps5r5b">Kullanıcı isteğiyle şifreli .vault yedeğini dışa/içe aktarma</td>
+                  <td data-i18n="ps5r5c">Yalnızca seçtiğiniz hedefe</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-section" id="s6">
+          <div class="doc-section-head">
+            <span class="section-num">06</span>
+            <h2 data-i18n="ps6Title">Ana Şifre Sorumluluğu</h2>
+          </div>
+          <div class="callout callout-warn">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i18n="ps6Warn">Önemli Uyarı: Sıfır bilgi mimarisi gereği Vault’un bir şifre kurtarma, sıfırlama veya arka kapı (backdoor) mekanizması yoktur. Ana Şifrenizi unutmanız halinde hem cihazınızdaki hem de Google Drive’daki şifreli kasanıza erişim kalıcı olarak imkânsız hale gelir. Şifreli .vault yedeklerinizi güvenli bir yerde saklamanızı öneririz.</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="s7">
+          <div class="doc-section-head">
+            <span class="section-num">07</span>
+            <h2 data-i18n="ps7Title">Veri Silme ve Google İznini İptal Etme</h2>
+          </div>
+          <p data-i18n="ps7p1">Verileriniz tamamen sizin kontrolünüzdedir. Tüm verilerinizi istediğiniz an kalıcı olarak silebilirsiniz:</p>
+          <ul>
+            <li data-i18n="ps7li1">Uygulama içi silme: Ayarlar bölümünden kasayı sıfırlayabilir veya uygulamayı cihazınızdan kaldırarak tüm yerel şifreli verileri temizleyebilirsiniz.</li>
+            <li data-i18n="ps7li2">Google Drive yedeğini silme: Google Drive → Ayarlar → Uygulamaları Yönet → Vault → Gizli uygulama verilerini sil adımlarını izleyebilirsiniz.</li>
+            <li data-i18n="ps7li3">Google hesabı erişimini kaldırma: myaccount.google.com/permissions sayfasından Vault erişimini dilediğiniz zaman iptal edebilirsiniz.</li>
+            <li data-i18n="ps7li4">Geliştirici tarafında silinecek veri: Vault hiçbir kullanıcı verisini kendi sunucularında saklamadığı için geliştiriciden silinmesi gereken harici bir hesap kaydı bulunmaz.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="s8">
+          <div class="doc-section-head">
+            <span class="section-num">08</span>
+            <h2 data-i18n="ps8Title">Çocukların Gizliliği ve Politika Güncellemeleri</h2>
+          </div>
+          <p data-i18n="ps8p1">Vault 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklardan herhangi bir veri toplamaz.</p>
+          <p data-i18n="ps8p2">Uygulama mimarisi veya yasal gerekliliklerde değişiklik olması durumunda bu gizlilik politikası güncellenir ve en güncel sürüm her zaman bu sayfada “Son güncelleme” tarihiyle birlikte yayımlanır.</p>
+        </section>
+
+        <section class="doc-section" id="s9">
+          <div class="doc-section-head">
+            <span class="section-num">09</span>
+            <h2 data-i18n="ps9Title">İletişim</h2>
+          </div>
+          <p data-i18n="ps9p1">Gizlilik politikası, Google Drive izinleri veya veri güvenliğiyle ilgili sorularınız için bize doğrudan ulaşabilirsiniz:</p>
+          <p>
+            <strong data-i18n="ps9EmailLabel">E-posta:</strong>
+            <a href="mailto:vaultpassmanager@gmail.com">vaultpassmanager@gmail.com</a>
+          </p>
+          <div class="btn-row" style="justify-content: flex-start; margin-top: 14px;">
+            <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="ps9ContactLink">İletişim &amp; Destek Sayfasına Git</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-email data-i18n="copyEmailBtn">E-postayı Kopyala</button>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <img src="assets/vault_emblem.png" alt="Vault" width="32" height="32">
+            <span class="brand-name">Vault<span>.</span></span>
+          </a>
+          <p data-i18n="footerDesc">Sıfır bilgi mimarisiyle tasarlanmış, üçüncü taraf sunucu gerektirmeyen şifre yöneticisi.</p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h3 data-i18n="footerColProduct">Ürün</h3>
+            <ul>
+              <li><a href="https://play.google.com/store/apps/details?id=com.nacionenkoprulu.vaultapp" target="_blank" rel="noopener noreferrer" data-i18n="footerPlayStore">Google Play</a></li>
+              <li><a href="index.html#desktop" data-i18n="footerDesktopWin">Windows Masaüstü</a></li>
+              <li><a href="index.html#features" data-i18n="footerFeatures">Özellikler</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 data-i18n="footerColLegal">Güvenlik &amp; İletişim</h3>
+            <ul>
+              <li><a href="privacy.html" data-i18n="footerPrivacy">Gizlilik Politikası</a></li>
+              <li><a href="contact.html" data-i18n="footerContact">İletişim &amp; Destek</a></li>
+              <li><a href="mailto:vaultpassmanager@gmail.com">vaultpassmanager@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 Vault — Sıfır Bilgi Şifre Yöneticisi. Tüm hakları saklıdır.</span>
+        <span>
+          <span data-i18n="footerEmailLabel">Destek:</span>
+          <a href="mailto:vaultpassmanager@gmail.com">vaultpassmanager@gmail.com</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
-

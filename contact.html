@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim &amp; Destek — Vault</title>
+  <meta name="description" content="Vault destek, güvenlik bildirimi ve gizlilik soruları için iletişim: vaultpassmanager@gmail.com.">
+  <meta name="theme-color" content="#111317">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <a href="#main" class="skip-link" data-i18n="skipToContent">İçeriğe geç</a>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div id="liveStatus" class="sr-only" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Vault Home">
+        <img src="assets/vault_emblem.png" alt="Vault" width="38" height="38">
+        <span class="brand-name">Vault<span>.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-i18n="navHome">Ana Sayfa</a>
+        <a href="index.html#features" class="nav-link" data-i18n="navFeatures">Özellikler</a>
+        <a href="index.html#desktop" class="nav-link" data-i18n="navDesktop">Masaüstü</a>
+        <a href="privacy.html" class="nav-link" data-i18n="navPrivacy">Gizlilik</a>
+        <a href="contact.html" class="nav-link active" aria-current="page" data-i18n="navContact">İletişim</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">CN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <a href="https://github.com/nacionenkoprulu/vault-web/releases/download/v1.0.0/Vault.Setup.1.0.0.exe" download class="btn btn-primary btn-sm">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-download-label" data-i18n="navDownloadDesktop">Masaüstü</span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html" data-i18n="navHome">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span data-i18n="navContact">İletişim</span>
+      </nav>
+
+      <span class="pill" data-i18n="ctBadge">Destek &amp; Güvenlik İletişimi</span>
+      <h1 data-i18n="ctTitle">İletişim</h1>
+      <p data-i18n="ctLead">Uygulama desteği, Google Drive senkronizasyon sorunları, gizlilik soruları veya güvenlik bildirimleri için bize doğrudan e-posta gönderebilirsiniz.</p>
+    </section>
+
+    <!-- Primary Email Card -->
+    <section class="email-hero-card" aria-label="Official contact email">
+      <div class="email-address-group">
+        <small data-i18n="ctEmailOverline">Resmi İletişim Adresi</small>
+        <div class="email-address">vaultpassmanager@gmail.com</div>
+      </div>
+
+      <div class="email-actions">
+        <button type="button" class="btn btn-secondary" data-copy-email data-i18n="copyEmailBtn">E-postayı Kopyala</button>
+        <a href="mailto:vaultpassmanager@gmail.com" class="btn btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span data-i18n="openMailBtn">E-posta Uygulamasında Aç</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Security Notice -->
+    <div class="callout callout-warn" style="margin-bottom: 32px; margin-top: 0;">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span data-i18n="ctWarn">Güvenlik Hatırlatması: Lütfen e-postalarınıza asla Ana Şifrenizi, şifre kayıtlarınızı veya .vault yedek dosyalarınızı eklemeyin. Vault ekibi sizden hiçbir zaman Ana Şifrenizi istemez.</span>
+    </div>
+
+    <!-- Main Contact Grid -->
+    <div class="contact-grid">
+      <!-- Zero-backend Mailto Composer -->
+      <section class="form-card" aria-labelledby="formHeading">
+        <h2 id="formHeading" data-i18n="ctFormTitle">Hızlı Mesaj Taslağı Oluştur</h2>
+        <p data-i18n="ctFormSub">Bu form verilerinizi hiçbir sunucuya göndermez; tarayıcınızda varsayılan e-posta uygulamanız için hazır bir taslak oluşturur.</p>
+
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="contactTopic" data-i18n="ctTopicLabel">Konu</label>
+              <select id="contactTopic" name="topic">
+                <option value="general" data-i18n="ctTopicGeneral">Genel Destek</option>
+                <option value="sync" data-i18n="ctTopicSync">Google Giriş / Drive Senkronizasyonu</option>
+                <option value="security" data-i18n="ctTopicSecurity">Güvenlik Bildirimi (Vulnerability)</option>
+                <option value="feature" data-i18n="ctTopicFeature">Özellik Önerisi / Geri Bildirim</option>
+                <option value="privacy" data-i18n="ctTopicPrivacy">Gizlilik / Veri Politikası Sorusu</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contactPlatform" data-i18n="ctPlatformLabel">Platform</label>
+              <select id="contactPlatform" name="platform">
+                <option value="android" data-i18n="ctPlatformAndroid">Android (Google Play)</option>
+                <option value="desktop" data-i18n="ctPlatformDesktop">Windows Masaüstü</option>
+                <option value="both" data-i18n="ctPlatformBoth">Her İkisi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactVersion" data-i18n="ctVersionLabel">Uygulama Sürümü / Cihaz (İsteğe bağlı)</label>
+            <input
+              type="text"
+              id="contactVersion"
+              name="version"
+              data-i18n-placeholder="ctVersionPlaceholder"
+              placeholder="Örn: Android v1.0.6, Galaxy S24">
+          </div>
+
+          <div class="field">
+            <label for="contactMessage" data-i18n="ctMessageLabel">Mesajınız</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              required
+              data-i18n-placeholder="ctMessagePlaceholder"
+              placeholder="Karşılaştığınız durumu veya sorunuzu kısaca yazın (şifre/yedek eklemeyin)..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span data-i18n="ctSubmitBtn">E-posta Taslağını Aç</span>
+          </button>
+
+          <p class="form-note" data-i18n="ctFormNote">Gönderim doğrudan vaultpassmanager@gmail.com adresine e-posta istemciniz üzerinden yapılır.</p>
+        </form>
+      </section>
+
+      <!-- Side Info + FAQ -->
+      <div class="side-stack">
+        <article class="card">
+          <div class="card-icon green">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3 data-i18n="ctSecurityTitle">Sorumlu Güvenlik Bildirimi</h3>
+          <p data-i18n="ctSecurityDesc">Bir güvenlik açığı fark ederseniz, lütfen herkese açık platformlar yerine doğrudan vaultpassmanager@gmail.com adresine “[Security]” başlığıyla bildirin.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 data-i18n="ctResponseTitle">Destek Kapsamı</h3>
+          <p data-i18n="ctResponseDesc">Kurulum, Google Drive AppData izni, Android Autofill ve Windows masaüstü geçiş sorularına mümkün olan en kısa sürede yanıt veriyoruz.</p>
+          <p style="margin-top: 10px;">
+            <a href="privacy.html" data-i18n="ctPrivacyRef">Gizlilik politikası detayları</a>
+          </p>
+        </article>
+
+        <section class="faq-card" aria-labelledby="faqHeading">
+          <h2 id="faqHeading" data-i18n="faqTitle">Sık Sorulan Sorular</h2>
+
+          <details class="faq-item">
+            <summary data-i18n="faq1q">Ana Şifremi unuttum, kurtarabilir misiniz?</summary>
+            <p data-i18n="faq1a">Hayır. Sıfır bilgi mimarisi nedeniyle Ana Şifreniz hiçbir yerde saklanmaz ve sıfırlama arka kapısı yoktur. Yalnızca daha önce şifresini bildiğiniz bir .vault yedeğiniz varsa onu geri yükleyebilirsiniz.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq2q">Google ile giriş yapamıyorum veya Drive senkronu çalışmıyor</summary>
+            <p data-i18n="faq2a">Uygulamanın Google Play’den güncel sürümünü kullandığınızdan, Google Drive iznini onayladığınızdan ve cihazınızda Google Play Hizmetleri’nin güncel olduğundan emin olun. Sorun sürerse hata ekranını tarif ederek yazabilirsiniz.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq3q">Android ve Windows Masaüstü arasında nasıl geçiş yaparım?</summary>
+            <p data-i18n="faq3a">Her iki uygulamada aynı Google hesabıyla giriş yapıp aynı Ana Şifreyi kullandığınızda şifreli vault.json dosyanız otomatik olarak Google Drive AppData üzerinden eşitlenir.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq4q">Verilerimi tamamen nasıl silebilirim?</summary>
+            <p data-i18n="faq4a">Uygulama içinden kasayı sıfırlayabilir, Google Drive → Ayarlar → Uygulamaları Yönet → Vault üzerinden gizli uygulama verilerini silebilir ve myaccount.google.com/permissions adresinden erişimi kaldırabilirsiniz.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <img src="assets/vault_emblem.png" alt="Vault" width="32" height="32">
+            <span class="brand-name">Vault<span>.</span></span>
+          </a>
+          <p data-i18n="footerDesc">Sıfır bilgi mimarisiyle tasarlanmış, üçüncü taraf sunucu gerektirmeyen şifre yöneticisi.</p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h3 data-i18n="footerColProduct">Ürün</h3>
+            <ul>
+              <li><a href="https://play.google.com/store/apps/details?id=com.nacionenkoprulu.vaultapp" target="_blank" rel="noopener noreferrer" data-i18n="footerPlayStore">Google Play</a></li>
+              <li><a href="index.html#desktop" data-i18n="footerDesktopWin">Windows Masaüstü</a></li>
+              <li><a href="index.html#features" data-i18n="footerFeatures">Özellikler</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 data-i18n="footerColLegal">Güvenlik &amp; İletişim</h3>
+            <ul>
+              <li><a href="privacy.html" data-i18n="footerPrivacy">Gizlilik Politikası</a></li>
+              <li><a href="contact.html" data-i18n="footerContact">İletişim &amp; Destek</a></li>
+              <li><a href="mailto:vaultpassmanager@gmail.com">vaultpassmanager@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 Vault — Sıfır Bilgi Şifre Yöneticisi. Tüm hakları saklıdır.</span>
+        <span>
+          <span data-i18n="footerEmailLabel">Destek:</span>
+          <a href="mailto:vaultpassmanager@gmail.com">vaultpassmanager@gmail.com</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
