@@ -77,8 +77,11 @@
 
       <div class="email-actions">
         <button type="button" class="btn btn-secondary" data-copy-email data-i18n="copyEmailBtn">E-postayı Kopyala</button>
-        <a href="mailto:vaultpassmanager@gmail.com" class="btn btn-primary">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vaultpassmanager%40gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span data-i18n="openGmailBtn">Gmail’de Aç</span>
+        </a>
+        <a href="mailto:vaultpassmanager@gmail.com" class="btn btn-ghost">
           <span data-i18n="openMailBtn">E-posta Uygulamasında Aç</span>
         </a>
       </div>
@@ -140,12 +143,27 @@
               placeholder="Karşılaştığınız durumu veya sorunuzu kısaca yazın (şifre/yedek eklemeyin)..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%;">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            <span data-i18n="ctSubmitBtn">E-posta Taslağını Aç</span>
-          </button>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span data-i18n="ctOpenGmailDraftBtn">Gmail’de Taslak Aç</span>
+            </button>
 
-          <p class="form-note" data-i18n="ctFormNote">Gönderim doğrudan vaultpassmanager@gmail.com adresine e-posta istemciniz üzerinden yapılır.</p>
+            <div class="form-actions-secondary">
+              <button type="button" id="openMailtoDraftBtn" class="btn btn-secondary btn-sm">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span data-i18n="ctSubmitBtn">E-posta Taslağını Aç</span>
+              </button>
+              <button type="button" id="copyDraftBtn" class="btn btn-ghost btn-sm">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="ctCopyDraftBtn">Taslağı Kopyala</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="draftFeedback" class="draft-feedback" role="status" aria-live="polite"></div>
+
+          <p class="form-note" data-i18n="ctFormNote">Gönderim doğrudan vaultpassmanager@gmail.com adresine e-posta istemciniz veya Gmail üzerinden yapılır.</p>
         </form>
       </section>
 

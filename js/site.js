@@ -138,13 +138,24 @@ function initCopyButtons() {
   });
 }
 
-/* Contact page: client-side mailto draft builder */
+/* Contact page: client-side Gmail / mailto / clipboard draft builder */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  const mailtoBtn = document.getElementById('openMailtoDraftBtn');
+  const copyBtn = document.getElementById('copyDraftBtn');
+  const feedbackEl = document.getElementById('draftFeedback');
+
+  function showFeedback(text) {
+    if (!feedbackEl) return;
+    feedbackEl.textContent = text;
+    feedbackEl.classList.add('visible');
+    const live = document.getElementById('liveStatus');
+    if (live) live.textContent = text;
+  }
+
+  function buildDraft() {
     const topicEl = document.getElementById('contactTopic');
     const platformEl = document.getElementById('contactPlatform');
     const versionEl = document.getElementById('contactVersion');
@@ -165,14 +176,74 @@ function initContactForm() {
     if (version) bodyLines.push(`Version / Device: ${version}`);
     if (bodyLines.length) bodyLines.push('');
     bodyLines.push(message);
+    const body = bodyLines.join('\n');
 
-    const mailto =
-      `mailto:${VAULT_EMAIL}` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    return {
+      subject,
+      body,
+      gmailUrl:
+        `https://mail.google.com/mail/?view=cm&fs=1` +
+        `&to=${encodeURIComponent(VAULT_EMAIL)}` +
+        `&su=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`,
+      mailtoUrl:
+        `mailto:${VAULT_EMAIL}` +
+        `?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`,
+      plainText: `To: ${VAULT_EMAIL}\nSubject: ${subject}\n\n${body}`,
+    };
+  }
 
-    window.location.href = mailto;
+  function validateForm() {
+    if (typeof form.reportValidity === 'function') {
+      return form.reportValidity();
+    }
+    const messageEl = document.getElementById('contactMessage');
+    return Boolean(messageEl && messageEl.value.trim());
+  }
+
+  // Primary submit: open Gmail web compose in a new tab (works even with no OS mail client)
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    const dict = getCurrentDict();
+    const draft = buildDraft();
+    window.open(draft.gmailUrl, '_blank', 'noopener,noreferrer');
+    showFeedback(dict.ctFeedbackGmail || 'Gmail yeni sekmede açıldı. Açılmazsa “Taslağı Kopyala” seçeneğini kullanabilirsiniz.');
   });
+
+  // Secondary: native mailto link click (for Outlook / Thunderbird / mobile Mail)
+  if (mailtoBtn) {
+    mailtoBtn.addEventListener('click', () => {
+      if (!validateForm()) return;
+      const dict = getCurrentDict();
+      const draft = buildDraft();
+      const a = document.createElement('a');
+      a.href = draft.mailtoUrl;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showFeedback(dict.ctFeedbackMailto || 'Varsayılan e-posta uygulaması çağrıldı. Cihazınızda tanımlı değilse “Gmail’de Taslak Aç” veya “Taslağı Kopyala”yı kullanın.');
+    });
+  }
+
+  // Fallback: copy full formatted draft to clipboard
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      if (!validateForm()) return;
+      const dict = getCurrentDict();
+      const draft = buildDraft();
+      const labelSpan = copyBtn.querySelector('span') || copyBtn;
+      copyTextWithFeedback(
+        draft.plainText,
+        labelSpan,
+        dict.ctCopyDraftBtn || 'Taslağı Kopyala',
+        dict.ctCopiedDraftBtn || 'Taslak Kopyalandı ✓'
+      );
+      showFeedback(dict.ctFeedbackCopied || 'Taslak panoya kopyalandı. İstediğiniz e-posta servisine yapıştırabilirsiniz.');
+    });
+  }
 }
 
 /* Privacy page: print button */
